@@ -1,0 +1,15 @@
+{
+  "name": "Comp-3520-Banking-Project",
+  "version": "1.0.0",
+  "description": "COMP 3520 Software Engineering Banking Application",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
