@@ -1,3 +1,6 @@
+# IntelliJ IDEA project files
+.idea/
+
 # Logs
 logs
 *.log
