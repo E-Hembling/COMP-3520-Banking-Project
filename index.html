@@ -2,9 +2,134 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Banking App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        form {
+            margin: 20px auto;
+            padding: 20px;
+            width: 400px;
+            border: 1px solid black;
+            border-radius: 8px;
+        }
+
+        input {
+            margin: 8px;
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #showLogin {
+            background-color: rgba(0,255,100,0.8);
+        }
+
+        #showSignup {
+            background-color: rgba(255,255,255,0.8);
+        }
+
+        .login_signup_buttons{
+            font-size: large;
+            font-weight: bold;
+            border-color: black;
+        }
+    </style>
 </head>
 <body>
+    <h1>Banking App</h1>
+
+    <button id="showLogin" class="login_signup_buttons">Login</button>
+
+    <button id="showSignup" class="login_signup_buttons">Signup</button>
+
+    <br>
+
+    <!--Login into an Account-->
+    <form id="loginForm" style="display: block">
+        <h2>Login</h2>
+
+        <br><br>
+
+        <label for="loginEmail">Email:</label>
+        <input type="email" id="loginEmail" required>
+
+        <br><br>
+
+        <label for="loginPassword">Password:</label>
+        <input type="password" id="loginPassword" required>
+
+        <br><br>
+
+        <button type="submit" id="loginSubmit">Submit:</button>
+
+    </form>
+
+    <br>
+
+    <!--Create an Account-->
+    <form id="signupForm" style="display: none">
+        <h2>Signup</h2>
+
+        <br><br>
+
+        <label for="signupUsername">Username:</label>
+        <input type="text" id="signupUsername" required>
+
+        <br><br>
+
+        <label for="signupEmail">Email:</label>
+        <input type="email" id="signupEmail" required>
+
+        <br><br>
+
+        <label for="signupPassword">Password:</label>
+        <input type="password" id="signupPassword" required>
+
+        <br><br>
+
+        <label for="signupPasswordConfirm">Confirm Password:</label>
+        <input type="password" id="signupPasswordConfirm" required>
+
+        <br><br>
+
+        <button type="submit" id="signupSubmit">Submit</button>
+
+    </form>
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const signupForm = document.getElementById("signupForm");
+
+        const showLogin = document.getElementById("showLogin");
+        const showSignup = document.getElementById("showSignup");
+
+
+        showLogin.addEventListener("click", function() {
+            showLogin.style.backgroundColor = "rgba(0,255,100,0.8)"
+            showSignup.style.backgroundColor = "rgba(255,255,255,0.8)";
+
+            loginForm.style.display = "block";
+            signupForm.style.display = "none";
+        });
+
+        showSignup.addEventListener("click", function() {
+            showSignup.style.backgroundColor = "rgba(0,255,100,0.8)";
+            showLogin.style.backgroundColor = "rgba(255,255,255,0.8)"
+
+            loginForm.style.display = "none";
+            signupForm.style.display = "block";
+        });
+    </script>
 
 </body>
 </html>
