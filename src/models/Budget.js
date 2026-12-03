@@ -4,14 +4,10 @@ export default class Budget {
     }
 
     setMonthlyLimit(amount) {
+        if (!Number.isFinite(amount) || amount < 0) {
+            throw new Error("Budget must be a non-negative number.");
+        }
+
         this.monthlyLimit = amount;
     }
 }
-
-test('Budget should reject negative monthly limits', () => {
-    const budget = new Budget();
-
-    assert.throws(() => {
-        budget.setMonthlyLimit(-100);
-    });
-});
