@@ -9,3 +9,11 @@ test('Budget should store a monthly spending limit', () => {
 
     assert.strictEqual(budget.monthlyLimit, 2000);
 });
+
+test('Budget should reject negative monthly limits', () => {
+    const budget = new Budget();
+
+    assert.throws(() => {
+        budget.setMonthlyLimit(-100);
+    });
+});
