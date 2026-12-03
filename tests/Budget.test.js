@@ -49,3 +49,54 @@ test('Budget should reject infinite monthly limits', () => {
         budget.setMonthlyLimit(Infinity);
     });
 });
+
+test('Budget should reject negative category limits', () => {
+    const budget = new Budget();
+
+    assert.throws(() => {
+        budget.setCategoryLimit("Groceries", -100);
+    }, /non-negative/);
+});
+
+test('Budget should reject empty category names', () => {
+    const budget = new Budget();
+
+    assert.throws(() => {
+        budget.setCategoryLimit("", 400);
+    }, /Category name cannot be empty/);
+});
+
+test('Budget should return zero for an unknown category', () => {
+    const budget = new Budget();
+
+    assert.strictEqual(budget.getCategoryLimit("Groceries"), 0);
+});
+
+test('Budget should store a category limit', () => {
+    const budget = new Budget();
+
+    budget.setCategoryLimit("Groceries", 400);
+
+    assert.strictEqual(budget.getCategoryLimit("Groceries"), 400);
+});
+
+test('Budget should update an existing category limit', () => {
+    const budget = new Budget();
+
+    budget.setCategoryLimit("Groceries", 400);
+    budget.setCategoryLimit("Groceries", 500);
+
+    assert.strictEqual(budget.getCategoryLimit("Groceries"), 500);
+});
+
+test('Budget should store multiple category limits', () => {
+    const budget = new Budget();
+
+    budget.setCategoryLimit("Groceries", 400);
+    budget.setCategoryLimit("Transportation", 200);
+
+    assert.deepStrictEqual(budget.getCategoryLimits(), {
+        Groceries: 400,
+        Transportation: 200
+    });
+});
