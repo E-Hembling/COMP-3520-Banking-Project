@@ -43,3 +43,4 @@ npm start
 - The SQLite database is automatically created when the application starts.
 - The database file is stored locally in `database/banking.db`.
 - Each developer has their own local database.
+Simulated Banking Application for Software Engineering Project
