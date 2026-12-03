@@ -1,8 +1,9 @@
 import Database from "better-sqlite3";
+import { mkdirSync } from "node:fs";
 
-// Create the database connection
+mkdirSync("database", { recursive: true });
+
 const db = new Database("database/banking.db");
-
 
 db.exec(
     "CREATE TABLE IF NOT EXISTS users(" +
