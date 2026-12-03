@@ -7,3 +7,11 @@ export default class Budget {
         this.monthlyLimit = amount;
     }
 }
+
+test('Budget should reject negative monthly limits', () => {
+    const budget = new Budget();
+
+    assert.throws(() => {
+        budget.setMonthlyLimit(-100);
+    });
+});
