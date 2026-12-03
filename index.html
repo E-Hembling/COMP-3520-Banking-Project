@@ -106,7 +106,49 @@
 
     </form>
 
-    <script>
+    <div id="dashboard" style="display: none;">
+    <h2 id="welcomeMessage"></h2>
+
+    <h3>Financial Summary</h3>
+
+    <p>Monthly Budget: $<span id="budgetTotal">0.00</span></p>
+    <p>Total Income: $<span id="incomeTotal">0.00</span></p>
+    <p>Total Expenses: $<span id="expenseTotal">0.00</span></p>
+    <p>Remaining Budget: $<span id="remainingBudget">0.00</span></p>
+    <p>Remaining Funds: $<span id="remainingFunds">0.00</span></p>
+
+    <h3>Manage Budget</h3>
+
+    <input type="number" id="budgetAmount" placeholder="Monthly budget">
+    <button id="setBudget">Set Budget</button>
+
+    <br>
+
+    <input type="number" id="incomeAmount" placeholder="Income amount">
+    <button id="addIncome">Add Income</button>
+
+    <br>
+
+    <input type="number" id="expenseAmount" placeholder="Expense amount">
+    <button id="addExpense">Add Expense</button>
+
+    <h3>Category Budgets</h3>
+
+    <input type="text" id="categoryName" placeholder="Category name">
+    <input type="number" id="categoryAmount" placeholder="Category budget">
+    <button id="setCategory">Set Category</button>
+
+    <div id="categoryList"></div>
+
+    <br>
+
+    <button id="logout">Logout</button>
+    </div>
+
+    <script type="module">
+        import BudgetService from '/services/BudgetService.js';
+
+        const service = new BudgetService();
         const loginForm = document.getElementById("loginForm");
         const signupForm = document.getElementById("signupForm");
 
@@ -164,7 +206,9 @@
                 alert(result.message);
 
                 if (response.ok) {
-                    signupForm.reset();
+                signupForm.reset();
+
+                showLogin.click();
                 }
 
             } catch (error) {
@@ -200,6 +244,18 @@
 
                 if (response.ok) {
                     loginForm.reset();
+
+                    loginForm.style.display = "none";
+                    signupForm.style.display = "none";
+                    showLogin.style.display = "none";
+                    showSignup.style.display = "none";
+
+                    document.getElementById("dashboard").style.display = "block";
+
+                    document.getElementById("welcomeMessage").textContent =
+                        "Welcome, " + result.username;
+
+                    updateDashboard();
                 }
 
             } catch (error) {
@@ -207,6 +263,77 @@
                 alert("Unable to connect to the server.");
             }
         });
+
+        function updateDashboard() {
+            document.getElementById("budgetTotal").textContent = service.budget.monthlyLimit.toFixed(2);
+
+            document.getElementById("incomeTotal").textContent = service.getTotalIncome().toFixed(2);
+
+            document.getElementById("expenseTotal").textContent = service.getTotalExpenses().toFixed(2);
+
+            document.getElementById("remainingBudget").textContent = service.getRemainingBudget().toFixed(2);
+
+            document.getElementById("remainingFunds").textContent = service.getRemainingFunds().toFixed(2);
+
+            const categoryList = document.getElementById("categoryList");
+            categoryList.textContent = "";
+
+            const categories = service.budget.getCategoryLimits();
+
+            for (const category in categories) {
+                const item = document.createElement("p");
+                item.textContent =
+                    category + ": $" + categories[category].toFixed(2);
+
+                categoryList.appendChild(item);
+            }
+        }
+
+    function handleAmount(inputId, action) {
+        try {
+            const input = document.getElementById(inputId);
+
+            if (input.value.trim() === "") {
+                throw new Error("Please enter an amount.");
+            }
+
+            action(Number(input.value));
+            input.value = "";
+            updateDashboard();
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    document.getElementById("setBudget").onclick = function() {
+        handleAmount("budgetAmount", function(amount) {
+            service.budget.setMonthlyLimit(amount);
+        });
+    };
+
+    document.getElementById("addIncome").onclick = function() {
+        handleAmount("incomeAmount", function(amount) {
+            service.addIncome(amount);
+        });
+    };
+
+    document.getElementById("addExpense").onclick = function() {
+        handleAmount("expenseAmount", function(amount) {
+            service.addExpense(amount);
+        });
+    };
+
+    document.getElementById("setCategory").onclick = function() {
+        handleAmount("categoryAmount", function(amount) {
+            const category = document.getElementById("categoryName");
+            service.budget.setCategoryLimit(category.value, amount);
+            category.value = "";
+        });
+    };
+
+    document.getElementById("logout").onclick = function() {
+        window.location.reload();
+    };
     </script>
 
 </body>

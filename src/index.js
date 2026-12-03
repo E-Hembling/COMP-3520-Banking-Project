@@ -13,6 +13,8 @@ import db from "./database.js";
 import bcrypt from "bcryptjs";
 
 const app = express();
+app.use("/models", express.static("src/models"));
+app.use("/services", express.static("src/services"));
 const PORT = 3000;
 
 // Get the current directory
